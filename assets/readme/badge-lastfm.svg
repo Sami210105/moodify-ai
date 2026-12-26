@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="139" height="30" viewBox="0 0 139 30" role="img" aria-label="Last.fm music">
+<rect x=".5" y=".5" width="138" height="29" rx="8" fill="#1A1630" stroke="#FF6FB7"/>
+<path d="M13 8Q14 13 19 15Q14 17 13 22Q12 17 7 15Q12 13 13 8Z" fill="#FF6FB7"/>
+<text x="25" y="19.5" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#F5F0E8">Last.fm</text>
+<rect x="87" y="4" width="48" height="22" rx="5" fill="#FF6FB7"/>
+<text x="111.0" y="19.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#1A1630">music</text>
+</svg>

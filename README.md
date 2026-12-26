@@ -8,10 +8,10 @@
 
 Describe how you're feeling in your own words and discover music to match your mood.
 
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
-[![Last.fm](https://img.shields.io/badge/Last.fm-D51007?style=flat-square&logo=lastdotfm&logoColor=white)](https://www.last.fm/api)
+<a href="https://react.dev/"><img src="assets/readme/badge-react.svg" alt="React 18" height="30" /></a>
+<a href="https://fastapi.tiangolo.com/"><img src="assets/readme/badge-fastapi.svg" alt="FastAPI" height="30" /></a>
+<a href="https://scikit-learn.org/"><img src="assets/readme/badge-sklearn.svg" alt="scikit-learn" height="30" /></a>
+<a href="https://www.last.fm/api"><img src="assets/readme/badge-lastfm.svg" alt="Last.fm" height="30" /></a>
 
 [**Try Moodify AI**](https://moodifyai-feel-it-find-it.vercel.app/) · [How it works](#how-it-works) · [Run locally](#running-locally)
 
@@ -23,9 +23,11 @@ Describe how you're feeling in your own words and discover music to match your m
 
 </div>
 
----
+<img src="assets/readme/ribbon.svg" alt="" width="100%" />
 
-## How it works
+## How it works<img src="assets/readme/section-accent.svg" alt="" width="29" height="23" />
+
+<img src="assets/readme/workflow.svg" alt="Text input → MiniLM embedding → logistic regression mood classifier → Last.fm recommendations. Six moods: happy, sad, angry, calm, romantic and anxious." width="100%" />
 
 1. You type how you're feeling into the Detector.
 2. The text is embedded with `all-MiniLM-L6-v2` via the Hugging Face Inference API, then classified into one of six moods by a `LogisticRegression` model trained on the GoEmotions dataset and additional calm sentences.
@@ -34,9 +36,9 @@ Describe how you're feeling in your own words and discover music to match your m
 
 **Moods detected:** Happy, Sad, Angry, Calm, Romantic, Anxious
 
----
+<img src="assets/readme/ribbon.svg" alt="" width="100%" />
 
-## Tech stack
+## Tech stack<img src="assets/readme/section-accent.svg" alt="" width="29" height="23" />
 
 **Frontend**
 - React (Vite)
@@ -50,12 +52,13 @@ Describe how you're feeling in your own words and discover music to match your m
 - Last.fm API for track recommendations
 - Configured to call a Hugging Face Spaces backend
 
----
+<img src="assets/readme/ribbon.svg" alt="" width="100%" />
 
-## Project structure
+## Project structure<img src="assets/readme/section-accent.svg" alt="" width="29" height="23" />
 
 ```
 moodify-ai/
+├── assets/                     # README banner, demo and visual assets
 ├── client/
 │   ├── src/
 │   │   ├── App.jsx              # Scene layout + nav dots
@@ -80,9 +83,9 @@ moodify-ai/
     └── requirements.txt
 ```
 
----
+<img src="assets/readme/ribbon.svg" alt="" width="100%" />
 
-## Running locally
+## Running locally<img src="assets/readme/section-accent.svg" alt="" width="29" height="23" />
 
 ### Backend
 
@@ -114,9 +117,9 @@ npm run dev
 
 For local development, update the recommendation URL in `client/src/components/Detector.jsx` to `http://localhost:7860/recommendations`. The FastAPI server permits the default Vite origin (`http://localhost:5173`).
 
----
+<img src="assets/readme/ribbon.svg" alt="" width="100%" />
 
-## API
+## API<img src="assets/readme/section-accent.svg" alt="" width="29" height="23" />
 
 ### `POST /recommendations`
 
@@ -139,15 +142,21 @@ For local development, update the recommendation URL in `client/src/components/D
 
 Returns just the predicted mood for a given text, without song recommendations.
 
----
+<img src="assets/readme/ribbon.svg" alt="" width="100%" />
 
-## Deployment
+## Deployment<img src="assets/readme/section-accent.svg" alt="" width="29" height="23" />
 
 - **Backend** — The frontend is configured to use a Hugging Face Spaces endpoint; local development uses port `7860`.
 - **Frontend** — Vercel.
 
----
+<img src="assets/readme/ribbon.svg" alt="" width="100%" />
 
-Built by [Samidha](https://github.com/Sami210105) 
+<div align="center">
 
-I believe music should meet you where you are, not where an algorithm thinks you should be.
+<img src="assets/readme/section-accent.svg" alt="" width="28" height="28" />
+
+**Built by [Samidha](https://github.com/Sami210105)**
+
+*I believe music should meet you where you are, not where an algorithm thinks you should be.*
+
+</div>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="151" height="30" viewBox="0 0 151 30" role="img" aria-label="scikit-learn ML">
+<rect x=".5" y=".5" width="150" height="29" rx="8" fill="#1A1630" stroke="#B06DFF"/>
+<path d="M13 8Q14 13 19 15Q14 17 13 22Q12 17 7 15Q12 13 13 8Z" fill="#B06DFF"/>
+<text x="25" y="19.5" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#F5F0E8">scikit-learn</text>
+<rect x="111" y="4" width="36" height="22" rx="5" fill="#B06DFF"/>
+<text x="129.0" y="19.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#1A1630">ML</text>
+</svg>
