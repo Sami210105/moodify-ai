@@ -1,19 +1,36 @@
-# Moodify AI 🎵
+<div align="center">
 
-**Feel it. Find it. Play it.**
+<img src="assets/readme-banner.webp" alt="Moodify AI — Feel it. Find it. Play it." width="100%" />
 
-Moodify AI reads how you're feeling from a few sentences of plain text and recommends a playlist to match — powered by a custom-trained emotion classifier and Last.fm's music catalog.
+# Moodify AI
 
-🔗 **Live demo:** [moodifyai-feel-it-find-it.vercel.app](https://moodifyai-feel-it-find-it.vercel.app/)
+**Every feeling deserves its own soundtrack.**
+
+Describe how you're feeling in your own words and discover music to match your mood.
+
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![Last.fm](https://img.shields.io/badge/Last.fm-D51007?style=flat-square&logo=lastdotfm&logoColor=white)](https://www.last.fm/api)
+
+[**Try Moodify AI**](https://moodifyai-feel-it-find-it.vercel.app/) · [How it works](#how-it-works) · [Run locally](#running-locally)
+
+<a href="https://moodifyai-feel-it-find-it.vercel.app/">
+  <img src="assets/demo.gif" alt="Moodify AI frontend walkthrough: homepage, mood carousel and text detector" width="100%" />
+</a>
+
+<sub>Frontend walkthrough made from real screenshots of the deployed app. The recommendation backend was unavailable during capture, so no playlist result is shown.</sub>
+
+</div>
 
 ---
 
 ## How it works
 
 1. You type how you're feeling into the Detector.
-2. The text is embedded using `sentence-transformers` (`all-MiniLM-L6-v2`) and classified into one of six moods by a `LogisticRegression` model trained on the GoEmotions dataset.
+2. The text is embedded with `all-MiniLM-L6-v2` via the Hugging Face Inference API, then classified into one of six moods by a `LogisticRegression` model trained on the GoEmotions dataset and additional calm sentences.
 3. The detected mood is mapped to genre tags, which are sent to the Last.fm API to pull matching tracks.
-4. Duplicate tracks are filtered out, the list is shuffled, and the top 10 songs are returned and rendered as a playlist.
+4. The API requests up to 10 matching tracks from Last.fm and returns song names, artists and links for the playlist.
 
 **Moods detected:** Happy, Sad, Angry, Calm, Romantic, Anxious
 
@@ -28,10 +45,10 @@ Moodify AI reads how you're feeling from a few sentences of plain text and recom
 
 **Backend**
 - FastAPI
-- `sentence-transformers` for text embeddings
+- `sentence-transformers` for training; Hugging Face Inference API for runtime text embeddings
 - `scikit-learn` (LogisticRegression) for mood classification, persisted with `joblib`
 - Last.fm API for track recommendations
-- Deployed on Hugging Face Spaces (Docker SDK)
+- Configured to call a Hugging Face Spaces backend
 
 ---
 
@@ -39,7 +56,7 @@ Moodify AI reads how you're feeling from a few sentences of plain text and recom
 
 ```
 moodify-ai/
-├── frontend/
+├── client/
 │   ├── src/
 │   │   ├── App.jsx              # Scene layout + nav dots
 │   │   ├── ScrollContext.jsx    # Shared scroll progress provider
@@ -55,13 +72,12 @@ moodify-ai/
 │   │   └── main.jsx
 │   └── package.json
 │
-└── backend/
+└── server/
     ├── main.py                  # FastAPI app (/detect-mood, /recommendations)
     ├── emotion_song_model.pkl   # Trained classifier
     ├── calm_sentences.txt       # Extra training data (class imbalance fix)
-    ├── requirements.txt
-    ├── Dockerfile
-    └── README.md                # Hugging Face Spaces config
+    ├── emotion_song_model.py    # Model training script
+    └── requirements.txt
 ```
 
 ---
@@ -71,7 +87,7 @@ moodify-ai/
 ### Backend
 
 ```bash
-cd backend
+cd server
 pip install -r requirements.txt
 ```
 
@@ -79,6 +95,7 @@ Create a `.env` file:
 
 ```
 LASTFM_API_KEY=your_lastfm_api_key
+HF_API_KEY=your_hugging_face_token
 ```
 
 Run the server:
@@ -90,12 +107,12 @@ uvicorn main:app --reload --port 7860
 ### Frontend
 
 ```bash
-cd frontend
+cd client
 npm install
 npm run dev
 ```
 
-Update the backend URL in `Detector.jsx` if you're not using the deployed Hugging Face endpoint.
+For local development, update the recommendation URL in `client/src/components/Detector.jsx` to `http://localhost:7860/recommendations`. The FastAPI server permits the default Vite origin (`http://localhost:5173`).
 
 ---
 
@@ -126,7 +143,7 @@ Returns just the predicted mood for a given text, without song recommendations.
 
 ## Deployment
 
-- **Backend** — Hugging Face Spaces (Docker SDK), exposed on port `7860`. See `backend/Dockerfile`.
+- **Backend** — The frontend is configured to use a Hugging Face Spaces endpoint; local development uses port `7860`.
 - **Frontend** — Vercel.
 
 ---
