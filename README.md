@@ -15,12 +15,6 @@ Describe how you're feeling in your own words and discover music to match your m
 
 [**Try Moodify AI**](https://moodifyai-feel-it-find-it.vercel.app/) · [How it works](#how-it-works) · [Run locally](#running-locally)
 
-<a href="https://moodifyai-feel-it-find-it.vercel.app/">
-  <img src="assets/demo.gif" alt="Moodify AI frontend walkthrough: homepage, mood carousel and text detector" width="100%" />
-</a>
-
-<sub>Frontend walkthrough made from real screenshots of the deployed app. The recommendation backend was unavailable during capture, so no playlist result is shown.</sub>
-
 </div>
 
 <img src="assets/readme/ribbon.svg" alt="" width="100%" />
