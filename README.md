@@ -21,14 +21,12 @@ Describe how you're feeling in your own words and discover music to match your m
 
 ## How it works<img src="assets/readme/section-accent.svg" alt="" width="29" height="23" />
 
-<img src="assets/readme/workflow.svg" alt="Text input → MiniLM embedding → logistic regression mood classifier → Last.fm recommendations. Six moods: happy, sad, angry, calm, romantic and anxious." width="100%" />
-
 1. You type how you're feeling into the Detector.
 2. The text is embedded with `all-MiniLM-L6-v2` via the Hugging Face Inference API, then classified into one of six moods by a `LogisticRegression` model trained on the GoEmotions dataset and additional calm sentences.
 3. The detected mood is mapped to genre tags, which are sent to the Last.fm API to pull matching tracks.
 4. The API requests up to 10 matching tracks from Last.fm and returns song names, artists and links for the playlist.
 
-**Moods detected:** Happy, Sad, Angry, Calm, Romantic, Anxious
+<img src="assets/readme/workflow.svg" alt="Text input → MiniLM embedding → logistic regression mood classifier → Last.fm recommendations. Six moods: happy, sad, angry, calm, romantic and anxious." width="100%" />
 
 <img src="assets/readme/ribbon.svg" alt="" width="100%" />
 
